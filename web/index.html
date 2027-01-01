@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121417">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="三矢遗命 · 五代十国李克用家族：单机互动图文游戏。60 张事件卡、200 个抉择、8 个结局，走完沙陀李氏从兴起到后唐衰亡的八十年。">
+  <title>三矢遗命 · 五代十国李克用家族</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+<meta name="description" content="免费单机历史互动图文游戏：五幕十章、60事件、200选择、8结局，见证李克用家族与后唐兴衰。"><link rel="canonical" href="https://sanyi.funkygod.vip/"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2318476626046237" crossorigin="anonymous"></script></head>
+<body>
+<div id="device" class="device">
+  <div id="app" class="app">
+
+    <!-- ============ 封面 ============ -->
+    <section id="screen-cover" class="screen cover active" aria-label="封面">
+      <img id="cover-bg" class="cover-city" alt="">
+      <div class="cover-shade"></div>
+      <div class="cover-frame" aria-hidden="true"></div>
+      <div class="cover-top">
+        <span>五代十国 · 李克用家族</span>
+        <span class="number">856 — 936</span>
+      </div>
+      <div class="cover-chaos-seal" aria-hidden="true"><span>乱</span><span>世</span></div>
+      <img id="cover-person" class="cover-person" alt="李克用">
+      <div class="cover-feather" aria-hidden="true"></div>
+      <div class="cover-titlewrap">
+        <h1 class="cover-title">三矢遗命</h1>
+        <div class="cover-inscription">
+          <span>铁墨唐牍</span>
+          <i class="stamp red">唐</i>
+        </div>
+      </div>
+      <div class="cover-bottom">
+        <p class="cover-kicker"><i></i>沙陀李氏 · 四代人 · 一面唐旗</p>
+        <p class="cover-chaoseq" aria-label="五代更迭"><span>梁</span><i>×</i><span>唐</span><i>×</i><span>晋</span><i>×</i><span>汉</span><i>×</i><span>周</span><em>八十年血火</em></p>
+        <p id="cover-motto" class="motto"></p>
+        <div class="cover-meta">
+          <span><b class="number">60</b> 张事件卡</span>
+          <span><b class="number">200</b> 个抉择</span>
+          <span><b class="number">8</b> 个结局</span>
+          <span><b class="number">30–45</b> 分钟</span>
+        </div>
+        <div class="cover-actions">
+          <button id="btn-start" class="wood big" type="button">
+            <span class="stamp">入</span>
+            <span class="wood-main">落笔入卷<small>从神武川的一目开始</small></span>
+            <span class="tail">→</span>
+          </button>
+          <button id="btn-resume" class="wood hidden" type="button">
+            <span class="stamp">续</span>
+            <span class="wood-main">续读残卷<small id="resume-sub">回到上次的落笔</small></span>
+            <span class="tail">→</span>
+          </button>
+        </div>
+        <div class="cover-links">
+          <button data-link="chapters" type="button">五幕十章</button><i>·</i>
+          <button data-link="family" type="button">世系</button><i>·</i>
+          <button data-link="chronicle" type="button">残卷</button><i>·</i>
+          <button data-link="gallery" type="button">结局图鉴 <span id="gallery-count" class="number">0/8</span></button><i>·</i>
+          <button data-link="saves" type="button">藏档</button><i>·</i>
+          <button data-link="about" type="button">史实说明</button>
+        </div>
+        <p class="cover-note">史实骨架取自《旧五代史》《新五代史》《资治通鉴》《辽史》<br>对白、心理与“史臣曰”为创作演绎 · 进度只存本机</p>
+      </div>
+    </section>
+
+    <!-- ============ 五幕十章 · 2.5D 沙盘 ============ -->
+    <section id="screen-chapters" class="screen chapters" aria-label="五幕十章">
+      <header class="flaghead">
+        <button id="chapters-back" class="iconbtn" type="button" aria-label="返回">‹</button>
+        <div><h2>五幕十章</h2><small>沙盘 · 856—936</small></div>
+        <button id="chapters-settings" class="iconbtn" type="button" aria-label="设置">设</button>
+      </header>
+      <div class="page" id="chapters-page">
+        <div class="sectiontitle">
+          <div class="micro">THE CHRONICLES</div>
+          <h1>四代人的命。<br>一面唐旗。</h1>
+          <p id="chapters-sub">沙盘之上，每座城是一章；朱印是当前，旧金是已过，墨灰是尚未抵达。</p>
+        </div>
+        <div id="sandtable" class="sandtable"></div>
+        <div class="chapters-foot">
+          <button id="btn-chapters-continue" class="wood big" type="button">
+            <span class="stamp">笔</span>
+            <span class="wood-main">继续落笔<small id="chapters-continue-sub">回到当前文书</small></span>
+            <span class="tail">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 游戏主屏 ============ -->
+    <section id="screen-game" class="screen game" aria-label="游戏">
+      <header class="flaghead">
+        <button id="game-back" class="iconbtn" type="button" aria-label="返回沙盘">‹</button>
+        <div class="flaghead-title">
+          <h2 id="hud-act">第一幕 · 沙陀狼旗</h2>
+          <small id="hud-chapter">第一章 · 独眼狼子</small>
+        </div>
+        <div class="flaghead-actions">
+          <button id="btn-timer" class="iconbtn hidden" type="button" aria-label="限时倒计时">
+            <svg viewBox="0 0 36 36" class="timer-svg" aria-hidden="true">
+              <circle class="timer-bg" cx="18" cy="18" r="14"></circle>
+              <circle id="timer-progress" class="timer-progress" cx="18" cy="18" r="14"></circle>
+            </svg>
+            <span id="timer-num" class="timer-num number">10</span>
+          </button>
+          <button id="btn-history" class="iconbtn" type="button" aria-label="回看史书">史</button>
+          <button id="btn-settings" class="iconbtn" type="button" aria-label="暂停与设置">设</button>
+        </div>
+      </header>
+      <div class="hud" id="hud"></div>
+      <div class="page" id="game-page">
+        <div class="scene" id="scene">
+          <img id="scene-img" class="city" alt="">
+          <div class="scene-caption" id="scene-caption"></div>
+          <div class="pov-chip" id="pov-chip"></div>
+        </div>
+        <div class="paper document" id="doc"></div>
+      </div>
+      <div id="delta-layer" class="delta-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 幕间 ============ -->
+    <section id="screen-interlude" class="screen interlude" aria-label="幕间">
+      <img id="interlude-bg" class="interlude-bg" alt="">
+      <div class="interlude-shade"></div>
+      <div class="interlude-card">
+        <div id="interlude-kicker" class="interlude-kicker">第 二 幕</div>
+        <h2 id="interlude-title" class="interlude-title"></h2>
+        <div id="interlude-subtitle" class="interlude-subtitle"></div>
+        <div class="arrows"><i class="on"></i><i class="on"></i><i></i></div>
+        <div id="interlude-years" class="interlude-years"></div>
+        <div id="interlude-motif" class="interlude-motif"></div>
+        <div id="interlude-msg" class="interlude-msg"></div>
+        <button id="btn-interlude" class="wood big" type="button">
+          <span class="stamp">幕</span>
+          <span class="wood-main">进入下一幕<small id="interlude-next-name"></small></span>
+          <span class="tail">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 结局 ============ -->
+    <section id="screen-ending" class="screen ending" aria-label="结局">
+      <img id="ending-art" class="ending-art" alt="">
+      <div class="ending-shade"></div>
+      <div id="ending-scroll" class="ending-scroll">
+        <div id="ending-sheet" class="end-rubbing-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ============ 战火 FX 层 ============ -->
+    <div id="fx-vignette" class="fx-vignette" aria-hidden="true"></div>
+    <div id="fx-slash" class="fx-slash" aria-hidden="true"></div>
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- ============ 附页（sheet） ============ -->
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <section class="sheet" id="sheet">
+        <div class="grabber" aria-hidden="true"></div>
+        <div class="row sheet-top">
+          <span class="micro">三矢遗命 / 附页</span>
+          <button id="sheet-close" class="iconbtn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <h2 id="sheet-title" class="sheet-title"></h2>
+        <div id="sheet-body" class="sheet-body"></div>
+      </section>
+    </div>
+
+    <div id="loading" class="loading hidden"><div class="loading-seal">唐</div><span>墨迹未干…</span></div>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+</div>
+<script src="game-data.js"></script>
+<script src="engine.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
